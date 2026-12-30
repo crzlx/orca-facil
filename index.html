@@ -10,6 +10,48 @@ dialog{border:0;color:inherit;border-radius:20px;padding:24px;width:min(450px,94
 @page{size:A4;margin:16mm}@media print{header,.toolbar,nav,.left,.paperbar,.tip,.choice,dialog,#feedback,.right>.row{display:none!important}body,main,.grid,.right{display:block;background:white;width:100%;margin:0;position:static}article{padding:20px 0;border:0;border-top:5px solid #245fe2;box-shadow:none;border-radius:0;print-color-adjust:exact}tr,.sum,.meta{break-inside:avoid}}
 
 #customerView{width:min(720px,96%);padding:18px}#customerView article{padding:22px}#customerView .row{margin-bottom:12px}#feedback{margin:10px 0}#feedback:empty{display:none}
+@media screen{
+:root[data-look]{--base:#fff;--card:#fff;--text:#19243b;--secondary:#53607a;--edge:#dce1ec;--tint:color-mix(in srgb,var(--highlight) 10%,var(--card));--deep:color-mix(in srgb,var(--brandColor) 42%,#111321);--shade:color-mix(in srgb,var(--brandColor) 15%,var(--base));--wash:linear-gradient(135deg,var(--shade),var(--base) 72%)}
+:root[data-look=dark]{color-scheme:dark;--base:#090a0e;--card:#191b23;--text:#f5f5fc;--secondary:#bac3d6;--edge:#373b4b;--shade:color-mix(in srgb,var(--brandColor) 30%,#090a0e)}
+:root[data-fade=no]{--wash:var(--base)}
+html[data-look] body{min-height:100vh;background:var(--wash) fixed;color:var(--text)}
+#paletteButton{display:inline-grid;place-items:center;width:39px;height:39px;padding:0!important;border:1px solid var(--edge);border-radius:50%;background:var(--card);color:var(--highlight);flex:none;margin:0}
+#paletteButton:hover{box-shadow:0 0 0 4px var(--tint)}
+#paletteButton svg{display:block;background:none;margin:0;padding:0}
+#look{font:500 15px/1.5 Manrope,'Segoe UI',sans-serif;color:var(--text);background:var(--card);border:1px solid var(--edge);border-radius:23px;box-sizing:border-box;width:min(385px,94vw);max-width:94vw;padding:23px;margin:auto;box-shadow:0 24px 80px #08091642}
+#look::backdrop{background:#080a1688;backdrop-filter:blur(4px)}
+#look .lookHead,#look .modes,#look .tones,#look label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#look strong{font-size:21px;letter-spacing:-.6px}
+#look p,#look label{font-size:14px;color:var(--secondary);margin:18px 0 9px;font-weight:650}
+#look label{justify-content:start;margin:22px 0;gap:10px;cursor:pointer}
+#look input{appearance:auto;height:19px;width:19px;padding:0;accent-color:var(--brandColor);margin:0}
+#look button{background:var(--card);color:var(--text);padding:10px;border-radius:12px;cursor:pointer;font:700 14px Manrope,Arial,sans-serif;border:1px solid var(--edge);margin:0;min-width:0}
+#look .lookHead:first-child button{border:0;font-size:21px;padding:0 6px}
+#look .modes button{flex:1}
+#look .modes [aria-pressed=true]{background:var(--tint);border-color:var(--highlight);color:var(--highlight)}
+#look button.finish{color:white;background:var(--brandColor);padding-inline:20px}
+#look .tones button{border:0;background:var(--sw);color:white;width:min(39px,10vw);aspect-ratio:1;padding:0;border-radius:50%;font-size:19px}
+#look .tones [aria-pressed=true]{outline:2px solid var(--highlight);outline-offset:3px}
+#look button:hover{filter:brightness(1.12)}
+}
+@media print{#look,#paletteButton{display:none!important}}
+
+@media screen{
+header{background:var(--deep)}
+header .brand svg rect{fill:var(--brandColor)}
+header button{background:#ffffff14;color:white;border-color:#ffffff38}
+header button:hover{background:#ffffff25}
+.box,dialog,button,select,input,textarea,.cards button{background:var(--card);color:var(--text);border-color:var(--edge)}
+nav button{background:transparent;border-color:transparent;color:var(--secondary)}
+.muted,small,label,.tip,.caption{color:var(--secondary)}
+.soft,.cards button:hover,nav button.active,button:hover{background:var(--tint);color:var(--highlight);border-color:var(--highlight)}
+.cards span{color:var(--highlight)}
+.primary,.primary:hover,header button.primary{background:var(--brandColor);color:white}
+[data-look=dark] .warn,[data-look=dark] .line button{color:#ff9eb2}
+article{color:#15284a;color-scheme:light;border-top-color:var(--brandColor)}
+article .muted,article small{color:#536783}
+article .sum{background:color-mix(in srgb,var(--brandColor) 9%,white);color:var(--brandColor)}
+}
 </style>
 <header><div><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#3774ff"/><path d="M11 10h18v21l-4-3-5 3-5-3-4 3z" fill="white"/><path d="M15 16h10m-10 5h6" stroke="#3774ff" stroke-width="2.5"/></svg>OrçaFácil</div><button id="profile" hidden></button><button id="historyBtn" hidden>Histórico</button><button class="primary" id="newBtn" hidden>＋ Novo orçamento</button></div></header>
 <main>
@@ -131,4 +173,43 @@ $('historyBtn').onclick=()=>{$('records').replaceChildren();for(let o of a)butto
 $('profile').onclick=()=>{$('app').hidden=true;$('start').hidden=false;for(let id of ['profile','historyBtn','newBtn'])$(id).hidden=true}
 profiles.forEach((v,i)=>{let b=button($('cards'),'',()=>pick(i));b.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="'+v[2]+'"/></svg>';el('b',b,v[0]);el('small',b,v[1]);el('span',b,'Começar →')})
 if(profiles[state.active])pick(state.active)
+</script>
+<script>;(()=>{
+const root=document.documentElement, app='orca-facil',home=app==='portfolio',k='appearance.'+app
+const colors=[['Violeta','#7136c1','#ccafff'],['Azul','#215aca','#9bc1ff'],['Esmeralda','#086955','#83ead3'],['Rosa','#ae2867','#ffa3cf'],['Terracota','#a24012','#ffb890'],['Índigo','#4d47c7','#b1b3ff']]
+const defaults={tone:1,mode:home?'dark':'light',fade:true}
+let pref={...defaults}
+try{Object.assign(pref,JSON.parse(localStorage.getItem(k)))}catch{}
+if(home)pref.mode=root.dataset.theme==='light'?'light':'dark'
+const trigger=document.createElement('button')
+trigger.type='button';trigger.id='paletteButton';trigger.title='Personalizar aparência';trigger.ariaLabel=trigger.title
+trigger.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 3a9 9 0 1 0 0 18c4 0 1-4 3-5s6 1 6-5c0-4-4-8-9-8Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="12" r="1.55"/><circle cx="10" cy="8" r="1.55"/><circle cx="15" cy="8" r="1.55"/></g></svg>'
+document.querySelector('#profile').before(trigger)
+const box=document.createElement('dialog');box.id='look';box.setAttribute('aria-labelledby','lookTitle')
+box.innerHTML='<div class="lookHead"><strong id="lookTitle">Aparência</strong><button aria-label="Fechar" data-close>×</button></div><p>Tema</p><div class="modes"><button data-mode="light">☀　Claro</button><button data-mode="dark">☾　Escuro</button></div><p>Cor de destaque</p><div class="tones"></div><label><input type="checkbox"> Degradê de fundo</label><div class="lookHead"><button data-reset>Restaurar padrão</button><button data-close class="finish">Pronto</button></div>'
+document.body.append(box)
+const fade=box.querySelector('input')
+colors.forEach(([name,c],i)=>{let b=document.createElement('button');b.title=name;b.ariaLabel=name;b.style.setProperty('--sw',c);b.dataset.index=i;b.onclick=()=>{pref.tone=i;apply()};box.querySelector('.tones').append(b)})
+function apply(){
+ const [,base,soft]=colors[pref.tone]||colors[0]
+ const dark=pref.mode==='dark'
+ root.dataset.look=pref.mode;root.dataset.fade=pref.fade?'yes':'no'
+ root.style.setProperty('--brandColor',base);root.style.setProperty('--highlight',dark?soft:base)
+ box.querySelectorAll('[data-index]').forEach(b=>{let on=+b.dataset.index===pref.tone;b.setAttribute('aria-pressed',on);b.textContent=on?'✓':''})
+ box.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===pref.mode))
+ fade.checked=pref.fade
+ try{localStorage.setItem(k,JSON.stringify(pref))}catch{}
+}
+function change(mode){
+ if(home&&mode!==pref.mode){document.getElementById('theme').click();return}
+ pref.mode=mode;apply()
+}
+if(home)document.getElementById('theme').addEventListener('click',()=>{pref.mode=root.dataset.theme;apply()})
+box.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>change(b.dataset.mode))
+fade.onchange=()=>{pref.fade=fade.checked;apply()}
+box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>box.close())
+box.querySelector('[data-reset]').onclick=()=>{pref.tone=defaults.tone;pref.fade=true;change(defaults.mode)}
+trigger.onclick=()=>box.showModal()
+apply()
+})()
 </script></html>
