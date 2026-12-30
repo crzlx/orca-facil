@@ -1,0 +1,134 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OrçaFácil • Propostas e recibos</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.ttf);font-weight:200 800}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#15284a;font:14px Manrope,Arial,sans-serif}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.3px}h2{font-size:18px;letter-spacing:-.5px}small,.muted{color:#596b86;font-size:13px}header{background:#112649;color:white}header>div,main{width:min(1220px,94%);margin:auto}header>div,.row,nav,.toolbar,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{min-height:76px;padding:12px 0}.brand{font-weight:800;font-size:24px;letter-spacing:-1px;margin-right:auto}.brand svg{width:39px;height:39px}.push{margin-left:auto}
+button,select,input,textarea{font:inherit;color:inherit;background:white;padding:10px 13px;border-radius:10px;border:1px solid #d7dfed;min-width:0}button,select{cursor:pointer;font-weight:700}button{transition:.18s}button:hover{background:#eef5ff;border-color:#96b8ff;transform:translateY(-1px)}button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #aec9ff}button:disabled{opacity:.5;cursor:default;transform:none}.primary{background:#245fe2;color:white;border-color:transparent}.primary:hover{background:#1747b6}header button{background:#243d64;border-color:#405578}header button:hover{background:#314e7c}.toolbar{margin:25px 0 19px}.toolbar p{margin-top:3px}.tag{font-size:12px;font-weight:800;padding:6px 11px;background:#d9f6ec;color:#136047;border-radius:20px}nav{gap:6px;margin-bottom:19px}nav button{background:transparent;border-color:transparent;color:#566782}nav .active{border-color:#cbdafa;color:#164ec7;background:#e2edff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-bottom:40px}.box,article{background:white;border:1px solid #dfe6f1;border-radius:18px;padding:22px;box-shadow:0 5px 18px #15284a05}.box{margin-bottom:14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields h2,.full{grid-column:1/-1}label{display:grid;gap:6px;font-size:12px;font-weight:700;color:#445574;min-width:0}input,textarea,select{width:100%;font-size:14px;font-weight:500;color:#15284a}textarea{resize:vertical}.line{display:grid;grid-template-columns:minmax(0,1fr) 65px 110px 33px;gap:7px;margin:10px 0;align-items:end}.line button{padding:10px 0;color:#ab3440}.line input{padding:10px 7px}.box h2{margin-bottom:3px}.soft{border:0;color:#1553d7;background:#edf3ff}.numbers{border-top:1px solid #e4eaf3;padding-top:13px;margin-top:16px}.numbers strong{font-size:22px}.right{position:sticky;top:14px;min-width:0}.paperbar{justify-content:space-between;margin-bottom:12px}article{border-top:6px solid #245fe2;padding:30px;overflow-wrap:anywhere;min-height:470px}article h2{font-size:25px;letter-spacing:-.9px}article h3{font-size:16px}article p{white-space:pre-line;margin:6px 0 16px;line-height:1.55}article small,.caption{display:block;text-transform:uppercase;font-size:10px;letter-spacing:1.2px;font-weight:800;color:#567099;margin-bottom:5px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid #e5eaf2}.meta div{min-width:0}table{width:100%;border-collapse:collapse;font-size:13px;margin:16px 0}th,td{text-align:right;padding:10px 5px;border-bottom:1px solid #e5eaf2}th{color:#567099;font-size:11px}td:first-child,th:first-child{text-align:left;width:42%}.sum{background:#edf3ff;color:#144bcc;border-radius:10px;justify-content:space-between;padding:15px;margin-bottom:18px}.sum strong{font-size:23px}.tip{font-size:12px;color:#5c6d86;margin:12px 0;line-height:1.6}.warn{color:#aa3244}.foot{font-size:11px;color:#677996;margin-top:26px}.choice{text-align:center;margin:7vh auto 20px;max-width:990px}.choice h1{font-size:clamp(29px,4vw,45px);margin:12px 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:35px 0}.cards button{padding:24px;text-align:left;border-radius:20px;display:flex;flex-direction:column;gap:16px;line-height:1.65}.cards b{font-size:19px}.cards span{color:#2156d7;margin-top:auto}.cards svg{width:60px;height:60px;padding:13px;border-radius:16px;background:#e4efff;color:#245fe2}.cards button:nth-child(2) svg{background:#d6f8ed;color:#087259}.cards button:last-child svg{background:#ffedcf;color:#955009}
+dialog{border:0;color:inherit;border-radius:20px;padding:24px;width:min(450px,94%)}dialog::backdrop{background:#12244099}dialog label,dialog p{margin:14px 0}dialog button{margin-top:8px}#records button{display:block;text-align:left;width:100%;overflow-wrap:anywhere}button[hidden],[hidden]{display:none!important}
+@media(max-width:970px){.grid{grid-template-columns:1fr}.right{position:static}.cards{grid-template-columns:1fr}.choice{margin:25px auto}.cards button{gap:6px;padding:16px}.cards svg{height:44px;width:44px;padding:8px}}
+@media(max-width:580px){.box,article{padding:14px}.fields{gap:9px;grid-template-columns:1fr}.line{grid-template-columns:1fr 1fr 34px;border-top:1px solid #dde5ef;padding-top:10px}.line label:first-child{grid-column:1/-1}.toolbar .push{margin:0}.brand{font-size:21px}header>div{gap:6px}button{padding:9px;font-size:13px}.toolbar{margin:18px 0}nav{gap:0}td,th{font-size:11px;padding:8px 2px}td:first-child,th:first-child{width:32%}.sum strong{font-size:19px}.paperbar{gap:5px}.meta{grid-template-columns:1fr}}
+@page{size:A4;margin:16mm}@media print{header,.toolbar,nav,.left,.paperbar,.tip,.choice,dialog,#feedback,.right>.row{display:none!important}body,main,.grid,.right{display:block;background:white;width:100%;margin:0;position:static}article{padding:20px 0;border:0;border-top:5px solid #245fe2;box-shadow:none;border-radius:0;print-color-adjust:exact}tr,.sum,.meta{break-inside:avoid}}
+
+#customerView{width:min(720px,96%);padding:18px}#customerView article{padding:22px}#customerView .row{margin-bottom:12px}#feedback{margin:10px 0}#feedback:empty{display:none}
+</style>
+<header><div><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#3774ff"/><path d="M11 10h18v21l-4-3-5 3-5-3-4 3z" fill="white"/><path d="M15 16h10m-10 5h6" stroke="#3774ff" stroke-width="2.5"/></svg>OrçaFácil</div><button id="profile" hidden></button><button id="historyBtn" hidden>Histórico</button><button class="primary" id="newBtn" hidden>＋ Novo orçamento</button></div></header>
+<main>
+<section class="choice" id="start"><span class="tag">Demonstração interativa</span><h1>Qual é o seu ramo de atividade?</h1><p class="muted">Escolha um perfil para começar com um orçamento de exemplo. Você pode trocar quando quiser.</p><div class="cards" id="cards"></div><small>Use dados fictícios. Os registros ficam apenas neste navegador.</small></section>
+<div id="app" hidden><div class="toolbar"><div><h1 id="heading"></h1><p class="muted" id="subtitle"></p></div><span id="badge" class="tag push"></span><button id="advance" class="primary"></button></div>
+<nav id="tabs"></nav>
+<div class="grid"><div class="left">
+<div class="box fields"><h2>Empresa e cliente</h2><label>Seu negócio<input id="business" maxlength="80"></label><label>Seu contato<input id="contact" maxlength="80"></label><label>Cliente<input id="customer" maxlength="80"></label><label>Contato do cliente<input id="phone" maxlength="80"></label></div>
+<div class="box fields"><h2 id="detail"></h2><label><span id="first"></span><input id="subject" maxlength="110"></label><label><span id="second"></span><input id="ref" maxlength="100"></label><label class="full"><span id="third"></span><textarea rows="2" id="note" maxlength="600"></textarea></label></div>
+<div class="box"><div class="row"><h2 id="types"></h2><button class="push soft" id="add">＋ Item</button></div><div id="lines"></div><div class="row numbers"><label>Desconto (R$)<input id="discount" inputmode="decimal" size="10"></label><strong id="total" class="push"></strong></div><p class="warn" id="error" role="alert"></p></div>
+<div class="box fields"><h2>Condições</h2><label>Orçamento válido até<input type="date" id="valid"></label><label>Prazo combinado<input id="deadline" maxlength="70"></label><label class="full">Garantia e observações<textarea rows="3" maxlength="800" id="terms"></textarea></label></div>
+</div><div class="right"><div class="row paperbar"><strong>Prévia</strong><button id="showClient">Mostrar ao cliente</button><button class="soft" id="print">Imprimir / Salvar PDF ↗</button></div><p id="feedback" class="warn"></p><article id="sheet"></article>
+<p class="tip" id="saved"></p><div class="row"><button id="copy">Duplicar orçamento</button><button id="deleteBtn" class="warn push">Excluir</button></div>
+<p class="tip">Demonstração com dados locais. Registre a aprovação e o pagamento somente após a confirmação do cliente. Para gerar o PDF, escolha “Salvar como PDF” ao imprimir.</p></div></div></div>
+</main>
+<dialog id="customerView"><div class="row"><strong>Revisão presencial</strong><button class="push" id="back">Voltar</button></div><article id="clientDoc"></article><label>O que você gostaria de mudar?<textarea id="reason" maxlength="300" placeholder="Escreva aqui para solicitar ajustes"></textarea></label><div class="row"><button id="revise">Pedir ajustes</button><button class="primary push" id="accept">Aprovar orçamento</button></div></dialog><dialog id="history"><h2>Histórico do perfil</h2><div id="records"></div><button onclick="this.parentElement.close()">Fechar</button></dialog>
+<dialog id="action"><form id="confirmForm"><h2 id="actionTitle"></h2><p id="explain"></p><label id="payLabel">Forma de pagamento<select id="method"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option></select></label><div class="row"><button type="button" onclick="this.closest('dialog').close()">Cancelar</button><button class="primary push" id="confirm">Confirmar</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id),key='orcafacil.v1',currency=v=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+const profiles=[
+['Assistência técnica','Do diagnóstico à entrega do equipamento, com peças e mão de obra.','M3 4h26v18H3z M10 28h12 M16 22v6 M10 13l4 4 8-8','Equipamento e diagnóstico','Equipamento','Modelo ou série','Defeito relatado e solução proposta','Peças e mão de obra','Ordem de serviço','Oficina Byte','Notebook 15″','Modelo NX-15','Inicialização lenta. Instalar SSD e transferir os arquivos do cliente.',[['SSD 480 GB',1,235],['Instalação e migração',1,120]]],
+['Comércio','Produtos, quantidades, descontos e dados para retirada ou entrega.','M5 13v15h22V13 M2 12l4-8h20l4 8q-3 6-7 0-4 6-7 0-4 6-7 0-4 6-7 0 M12 28v-9h8v9','Entrega do pedido','Entrega ou retirada','Local combinado','Detalhes da venda','Produtos','Pedido de venda','Casa Luz','Retirada','Loja central','Separar os itens para retirada no balcão.',[['Luminária de mesa',2,89.9],['Lâmpada LED',2,14.5]]],
+['Prestação de serviços','Escopo, local de atendimento, materiais e horas de trabalho.','M3 9h26v19H3z M11 9V4h10v5 M3 16h26 M14 15h4v4h-4z','Detalhes do serviço','Serviço','Local de atendimento','Escopo e entregas','Serviços e materiais','Ordem de serviço','Estúdio Forma','Identidade visual','Atendimento remoto','Desenvolver marca e entregar arquivos para impressão e uso digital.',[['Criação de identidade',1,600],['Hora de revisão',2,65]]]]
+let state={groups:[[],[],[]],seq:0,active:null},p,a,x,view=0
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+const fields=['business','contact','customer','phone','subject','ref','note','discount','valid','deadline','terms']
+function el(tag,container,text,cls){let n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;container.append(n);return n}
+function button(parent,text,fn,cls){let b=el('button',parent,text,cls);b.onclick=fn;return b}
+function date(offset=0){let d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function br(v){return v?v.split('-').reverse().join('/'):'—'}
+function money(v){let s=String(v).trim();return /^\d{1,7}([.,]\d{1,2})?$/.test(s)?Math.round(Number(s.replace(',','.'))*100):NaN}
+function calc(o){
+ const sum=o.items.reduce((r,[name,q,u])=>r+(/^\d{1,4}$/.test(q)&&+q>0?q*money(u):NaN),0)
+ return sum-money(o.discount||0)
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='✓ Salvo neste navegador'}catch{$('saved').textContent='Não foi possível salvar. Confira o espaço do navegador.'}}
+function pick(i){
+ p=profiles[i];state.active=i;a=state.groups[i]
+ $('start').hidden=true;$('app').hidden=false
+ for(let id of ['profile','historyBtn','newBtn'])$(id).hidden=false
+ $('profile').textContent=p[0]+' ▾'
+ ;['detail','first','second','third','types'].forEach((id,j)=>$(id).textContent=p[j+3])
+ if(!a.length)create(true);else load(a.find(t=>t.id===state.last)||a[0])
+}
+function create(sample=false,copy=false){
+ let prev=a[0]
+ let o=copy?structuredClone(x):{business:sample?p[9]:prev?.business||'',contact:sample?'contato@example.com':prev?.contact||'',customer:sample?'Marina Silva':'',phone:sample?'marina@example.com':'',subject:sample?p[10]:'',ref:sample?p[11]:'',note:sample?p[12]:'',items:sample?structuredClone(p[13]):[['',1,'']],discount:'0',deadline:sample?'3 dias úteis':'',terms:sample?'Condições de garantia a combinar com o cliente.':''}
+ Object.assign(o,{id:++state.seq,issued:date(),valid:date(7),stage:0,paid:'',approved:'',method:'',request:''})
+ a.unshift(o);load(o)
+}
+function load(o){x=o;state.last=x.id;view=x.stage;populate();window.scrollTo(0,0)}
+function populate(){
+ for(let id of fields){$(id).value=x[id];$(id).disabled=!!x.stage;$(id).oninput=()=>{x[id]=$(id).value;preview()}}
+ $('add').disabled=!!x.stage
+ $('lines').replaceChildren()
+ x.items.forEach((item,i)=>{
+ let row=el('div',$('lines'),'','line')
+ ;['Descrição','Qtd.','Unitário (R$)'].forEach((t,j)=>{let label=el('label',row,t),input=el('input',label,'');input.value=item[j];input.maxLength=j?10:120;if(j)input.inputMode=j===1?'numeric':'decimal';input.disabled=!!x.stage;input.oninput=()=>{item[j]=input.value;preview()}})
+ let del=button(row,'×',()=>{x.items.splice(i,1);populate()});del.ariaLabel='Remover item '+(i+1);del.disabled=!!x.stage||x.items.length===1
+ })
+ preview()
+}
+function preview(){
+ save()
+ const docs=['Orçamento',p[8],'Recibo','Garantia'],num='#'+String(x.id).padStart(3,'0'),total=calc(x),valid=Number.isFinite(total)&&total>0
+ const ready=valid&&[x.business,x.customer,x.subject,...x.items.map(i=>i[0])].every(s=>s.trim())&&x.valid>=x.issued
+ $('error').textContent=valid?'':'Confira quantidades, valores e desconto. Use um total maior que zero.'
+ $('total').textContent=valid?currency(total):'—'
+ $('heading').textContent=docs[view]+' '+num
+ $('subtitle').textContent=x.stage?'Dados protegidos após aprovação. Duplique para editar.':'Preencha os campos e confira a prévia.'
+ $('badge').textContent=['Em orçamento','Aprovado','Pago'][x.stage]
+ $('advance').textContent=['Registrar aprovação','Registrar pagamento','Ver garantia'][x.stage]
+ $('advance').hidden=x.stage===2&&view===3
+ $('showClient').hidden=!!x.stage
+ $('feedback').textContent=!x.stage&&x.request?'Ajustes solicitados • '+x.request:''
+ $('showClient').onclick=()=>{
+ if(!ready)return missing()
+ $('clientDoc').replaceChildren(...[...$('sheet').children].map(e=>e.cloneNode(true)))
+ $('reason').value='';$('customerView').showModal();$('customerView').scrollTop=0
+ }
+ $('back').onclick=()=>$('customerView').close()
+ $('revise').onclick=()=>{if(!$('reason').value.trim())return $('reason').focus();x.request=$('reason').value.trim();$('customerView').close();preview()}
+ $('accept').onclick=()=>{$('customerView').close();$('advance').click()}
+ $('tabs').replaceChildren()
+ docs.forEach((name,i)=>{let b=button($('tabs'),name,()=>{view=i;preview()},view===i?'active':'');b.disabled=i>0&&x.stage<Math.min(i,2);if(b.disabled)b.title=i===1?'Disponível após aprovação':'Disponível após pagamento'})
+ const sheet=$('sheet');sheet.replaceChildren()
+ const row=el('div',sheet,'','row');el('h2',row,x.business||'Seu negócio');el('span',row,num,'tag push')
+ el('p',sheet,x.contact,'muted');el('h2',sheet,docs[view])
+ let meta=el('div',sheet,'','meta')
+ function cell(k,v){let d=el('div',meta,'');el('small',d,k);el('strong',d,v||'—')}
+ cell('Cliente',x.customer);cell(view===0?'Emissão':view===1?'Aprovação':'Pagamento',br([x.issued,x.approved,x.paid,x.paid][view]));cell(p[4],x.subject);cell(p[5],x.ref)
+ if(x.phone)cell('Contato',x.phone)
+ if(!view)cell('Validade',br(x.valid))
+ if(view===2)el('p',sheet,'Recebi de '+x.customer+' a quantia de '+currency(total)+' por '+x.method+', referente aos itens do orçamento '+num+'.')
+ else {el('p',sheet,x.note);if(view===3){el('small',sheet,'Condições registradas');el('p',sheet,x.terms||'Nenhuma condição informada.')}}
+ const table=el('table',sheet,''),tr=el('tr',table,'')
+ for(let h of ['Descrição','Qtd.','Unitário','Subtotal'])el('th',tr,h)
+ for(let [name,q,u] of x.items){let r=el('tr',table,'');for(let v of [name||'Item',q,Number.isFinite(money(u))?currency(money(u)):'—',valid?currency(q*money(u)):'—'])el('td',r,v)}
+ if(money(x.discount)>0)el('p',sheet,'Desconto de '+currency(money(x.discount)))
+ let sum=el('div',sheet,'','sum row');el('b',sum,view===2?'Valor recebido':'Total');el('strong',sum,valid?currency(total):'—')
+ if(view<2){if(x.deadline)el('p',sheet,'Prazo • '+x.deadline);el('p',sheet,x.terms,'muted')}
+ el('div',sheet,'Demonstração OrçaFácil • Sem valor fiscal','foot')
+ $('print').onclick=()=>{if(!ready)return missing();window.print()}
+ $('advance').onclick=()=>{
+ if(!ready)return missing()
+ if(x.stage===2){view=3;preview();return}
+ $('actionTitle').textContent=x.stage?'Registrar pagamento integral':'Registrar aprovação'
+ $('explain').textContent=x.stage?'Confirme apenas se já recebeu '+currency(total)+' de '+x.customer+'.':'O cliente aprovou o orçamento de '+currency(total)+'? Os valores ficarão bloqueados e o próximo documento será gerado.'
+ $('payLabel').hidden=!x.stage;$('action').showModal()
+ }
+}
+function missing(){alert('Preencha o negócio, o cliente, o campo '+p[4]+', a validade e todos os itens com quantidades e valores válidos.')}
+$('confirmForm').onsubmit=e=>{e.preventDefault();if(!x.stage)x.approved=date();else{x.method=$('method').value;x.paid=date()}x.stage++;$('action').close();load(x)}
+$('newBtn').onclick=()=>create()
+$('copy').onclick=()=>create(false,true)
+$('add').onclick=()=>{x.items.push(['',1,'']);populate();$('lines').lastChild.querySelector('input').focus()}
+$('deleteBtn').onclick=()=>{if(confirm('Excluir este orçamento e os documentos vinculados?')){a.splice(a.indexOf(x),1);if(a.length)load(a[0]);else create()}}
+$('historyBtn').onclick=()=>{$('records').replaceChildren();for(let o of a)button($('records'),'#'+o.id+' · '+(o.customer||'Rascunho')+' · '+['Orçamento','Aprovado','Pago'][o.stage]+' · '+(calc(o)>0?currency(calc(o)):'—'),()=>{$('history').close();load(o)});$('history').showModal()}
+$('profile').onclick=()=>{$('app').hidden=true;$('start').hidden=false;for(let id of ['profile','historyBtn','newBtn'])$(id).hidden=true}
+profiles.forEach((v,i)=>{let b=button($('cards'),'',()=>pick(i));b.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="'+v[2]+'"/></svg>';el('b',b,v[0]);el('small',b,v[1]);el('span',b,'Começar →')})
+if(profiles[state.active])pick(state.active)
+</script></html>
